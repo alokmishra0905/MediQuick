@@ -1,0 +1,83 @@
+# Run from the repository root:  docker compose -f docker/docker-compose.yml --env-file .env up --build
+name: mediquick
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  notification:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.notification
+    environment:
+      Notification__ApiKey: ${NOTIFICATION_API_KEY:?Set NOTIFICATION_API_KEY in .env}
+      Notification__Mode: ${NOTIFICATION_MODE:-Simulated}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Port: ${SMTP_PORT:-587}
+      Smtp__User: ${SMTP_USER:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+    ports:
+      - "5100:8080"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      notification:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Swagger__Enabled: "true"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=MediQuickDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env}
+      Seed__DemoData: ${SEED_DEMO_DATA:-false}
+      NotificationService__BaseUrl: http://notification:8080/
+      NotificationService__ApiKey: ${NOTIFICATION_API_KEY}
+      Cors__AllowedOrigins__0: http://localhost:4200
+    volumes:
+      - prescriptions:/app/App_Data/prescriptions
+      - apilogs:/app/logs
+    ports:
+      - "5000:8080"
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
+
+  mvc-demo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.mvc
+    depends_on:
+      - api
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=MediQuickDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
+    ports:
+      - "5200:8080"
+
+volumes:
+  sqldata:
+  prescriptions:
+  apilogs:

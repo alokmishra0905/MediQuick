@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+coverage/
+logs/
+App_Data/
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+# Secrets & local config  (NEVER commit these)
+.env
+*.secrets.json
+appsettings.Local.json
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/

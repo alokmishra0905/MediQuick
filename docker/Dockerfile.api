@@ -1,0 +1,17 @@
+# Build context = repository root.   docker build -f docker/Dockerfile.api -t mediquick-api .
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY backend/ backend/
+COPY database/ database/
+RUN dotnet restore backend/MediQuick.API/MediQuick.API.csproj
+RUN dotnet publish backend/MediQuick.API/MediQuick.API.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://+:8080
+COPY --from=build /app/publish .
+# Prescription files and logs live outside the web root; the folder must be writable by the non-root user.
+RUN mkdir -p /app/App_Data/prescriptions /app/logs && chown -R app:app /app/App_Data /app/logs
+USER app
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "MediQuick.API.dll"]

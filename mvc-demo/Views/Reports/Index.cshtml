@@ -1,0 +1,50 @@
+@model SalesReportViewModel
+@{ ViewData["Title"] = "Sales report"; }
+
+<h2>Sales report</h2>
+
+<section class="grid">
+    <div class="card"><h3>Total revenue</h3><div class="value">@Model.TotalRevenue.ToString("N2")</div></div>
+    <div class="card"><h3>Orders (not cancelled)</h3><div class="value">@Model.TotalOrders</div></div>
+    <div class="card"><h3>Average order value</h3><div class="value">@Model.AverageOrderValue.ToString("N2")</div></div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h3>Orders by status</h3>
+        <table>
+            <thead><tr><th>Status</th><th>Orders</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.OrdersByStatus)
+            {
+                <tr><td>@row.Status</td><td>@row.Count</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3>Top selling medicines</h3>
+        <table>
+            <thead><tr><th>Medicine</th><th>Units</th><th>Revenue</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.TopMedicines)
+            {
+                <tr><td>@row.Name</td><td>@row.UnitsSold</td><td>@row.Revenue.ToString("N2")</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="card">
+    <h3>Recent orders</h3>
+    <table>
+        <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th>Date (UTC)</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model.RecentOrders)
+        {
+            <tr><td>@o.OrderNumber</td><td>@o.Customer</td><td>@o.Status</td><td>@o.Total.ToString("N2")</td><td>@o.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
