@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using MediQuick.API.Middleware;
@@ -116,9 +116,17 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapGet("/health", () => Results.Ok(new { status = "Healthy", time = DateTime.UtcNow })).AllowAnonymous();
 
-await DbInitializer.InitializeAsync(app.Services);
+if (builder.Configuration.GetValue<bool?>("Database:InitializeOnStartup") ?? true)
+{
+    await DbInitializer.InitializeAsync(app.Services);
+}
+else
+{
+    app.Logger.LogWarning("Database initialization skipped by configuration.");
+}
 
 app.Run();
 
 // Needed so the integration tests can use WebApplicationFactory<Program>.
 public partial class Program { }
+
