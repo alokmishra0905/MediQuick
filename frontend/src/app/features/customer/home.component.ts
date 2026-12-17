@@ -1,5 +1,5 @@
 
-import { CurrencyPipe, NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogService } from '../../core/api.services';
@@ -11,88 +11,6 @@ import {
   MedicineCardComponent
 } from '../../shared/shared.components';
 
-const DEMO_CATEGORIES: Category[] = [
-  { id: 1, name: 'Pain Relief', medicineCount: 1 },
-  { id: 2, name: 'Allergy', medicineCount: 1 },
-  { id: 3, name: 'Vitamins', medicineCount: 1 },
-  { id: 4, name: 'Healthcare', medicineCount: 1 }
-];
-
-const DEMO_MEDICINES: Medicine[] = [
-  {
-    id: 101,
-    name: 'Paracetamol 500mg',
-    description: 'Common pain and fever relief medicine.',
-    manufacturer: 'Demo Pharma',
-    dosage: '500mg',
-    price: 25,
-    stockQuantity: 100,
-    lowStockThreshold: 10,
-    requiresPrescription: false,
-    expiryDate: '2028-12-31',
-    imageUrl: 'assets/medicines/tablet-blue.svg',
-    categoryId: 1,
-    categoryName: 'Pain Relief',
-    isActive: true,
-    isLowStock: false,
-    isExpired: false
-  },
-  {
-    id: 102,
-    name: 'Cetirizine 10mg',
-    description: 'Antihistamine medicine for allergy symptoms.',
-    manufacturer: 'Demo Pharma',
-    dosage: '10mg',
-    price: 35,
-    stockQuantity: 80,
-    lowStockThreshold: 10,
-    requiresPrescription: false,
-    expiryDate: '2028-12-31',
-    imageUrl: 'assets/medicines/capsule-teal.svg',
-    categoryId: 2,
-    categoryName: 'Allergy',
-    isActive: true,
-    isLowStock: false,
-    isExpired: false
-  },
-  {
-    id: 103,
-    name: 'Vitamin C Tablets',
-    description: 'Vitamin C supplement sample product.',
-    manufacturer: 'Demo Pharma',
-    dosage: '500mg',
-    price: 120,
-    stockQuantity: 60,
-    lowStockThreshold: 10,
-    requiresPrescription: false,
-    expiryDate: '2028-12-31',
-    imageUrl: 'assets/medicines/tablet-blue.svg',
-    categoryId: 3,
-    categoryName: 'Vitamins',
-    isActive: true,
-    isLowStock: false,
-    isExpired: false
-  },
-  {
-    id: 104,
-    name: 'ORS Sachets',
-    description: 'Oral rehydration salts demo product.',
-    manufacturer: 'Demo Pharma',
-    dosage: '21.8g',
-    price: 20,
-    stockQuantity: 75,
-    lowStockThreshold: 10,
-    requiresPrescription: false,
-    expiryDate: '2028-12-31',
-    imageUrl: 'assets/medicines/capsule-teal.svg',
-    categoryId: 4,
-    categoryName: 'Healthcare',
-    isActive: true,
-    isLowStock: false,
-    isExpired: false
-  }
-];
-
 @Component({
   selector: 'mq-home',
   standalone: true,
@@ -100,7 +18,6 @@ const DEMO_MEDICINES: Medicine[] = [
     RouterLink,
     NgFor,
     NgIf,
-    CurrencyPipe,
     MedicineCardComponent,
     LoadingComponent,
     AlertComponent
@@ -112,13 +29,17 @@ const DEMO_MEDICINES: Medicine[] = [
           <h1 class="display-5 fw-bold">
             Your pharmacy, <span class="text-primary">delivered</span>.
           </h1>
+
           <p class="lead">
             Order everyday medicines, upload prescriptions and track your delivery - all in one place.
           </p>
+
           <a routerLink="/medicines" class="btn btn-primary btn-lg me-2">
             Browse medicines
           </a>
-          <a *ngIf="!auth.isLoggedIn" routerLink="/register"
+
+          <a *ngIf="!auth.isLoggedIn"
+             routerLink="/register"
              class="btn btn-outline-primary btn-lg">
             Create account
           </a>
@@ -131,14 +52,13 @@ const DEMO_MEDICINES: Medicine[] = [
       </div>
     </section>
 
-    <div *ngIf="demoMode" class="alert alert-info mb-4">
-      <strong>Demo catalogue:</strong>
-      These sample medicines are displayed for project demonstration only.
-      Online ordering is not available for these products.
-    </div>
-
     <section class="mb-5" aria-labelledby="cat-title">
       <h2 id="cat-title" class="h4 mb-3">Shop by category</h2>
+
+      <div *ngIf="categories.length === 0 && !loading"
+           class="text-muted small mb-3">
+        No categories are currently available.
+      </div>
 
       <div class="row g-3">
         <div class="col-6 col-md-4 col-lg-2"
@@ -166,50 +86,15 @@ const DEMO_MEDICINES: Medicine[] = [
         (retry)="load()"
       />
 
+      <div *ngIf="!loading && !error && featured.length === 0"
+           class="card p-4 text-center text-muted">
+        No medicines are currently available.
+      </div>
+
       <div class="row g-3">
         <div class="col-sm-6 col-lg-3"
              *ngFor="let m of featured">
-
-          <article *ngIf="demoMode"
-                   class="card h-100 mq-card">
-            <img
-              [src]="m.imageUrl || 'assets/medicines/tablet-blue.svg'"
-              [alt]="m.name"
-              class="card-img-top p-3"
-              style="height: 170px; object-fit: contain;"
-            />
-
-            <div class="card-body">
-              <div class="small text-muted">
-                {{ m.categoryName }}
-              </div>
-
-              <h3 class="h6 mt-2">{{ m.name }}</h3>
-
-              <p class="small text-muted">
-                {{ m.dosage }} · {{ m.manufacturer }}
-              </p>
-
-              <p class="small">
-                {{ m.description }}
-              </p>
-
-              <strong class="text-primary fs-5">
-                {{ m.price | currency:'INR':'symbol':'1.2-2' }}
-              </strong>
-
-              <div class="mt-3">
-                <span class="badge bg-secondary">
-                  Demo product
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <mq-medicine-card
-            *ngIf="!demoMode"
-            [medicine]="m"
-          />
+          <mq-medicine-card [medicine]="m" />
         </div>
       </div>
     </section>
@@ -224,7 +109,6 @@ export class HomeComponent implements OnInit {
 
   loading = true;
   error: string | null = null;
-  demoMode = false;
 
   ngOnInit(): void {
     this.load();
@@ -233,15 +117,15 @@ export class HomeComponent implements OnInit {
   load(): void {
     this.loading = true;
     this.error = null;
-    this.demoMode = false;
+    this.categories = [];
+    this.featured = [];
 
     this.catalog.categories().subscribe({
       next: (c) => {
         this.categories = c;
       },
       error: () => {
-        this.categories = DEMO_CATEGORIES;
-        this.demoMode = true;
+        this.categories = [];
       }
     });
 
@@ -251,11 +135,9 @@ export class HomeComponent implements OnInit {
         this.loading = false;
       },
       error: () => {
-        this.featured = DEMO_MEDICINES;
-        this.categories = DEMO_CATEGORIES;
-        this.demoMode = true;
+        this.featured = [];
         this.loading = false;
-        this.error = null;
+        this.error = 'Unable to load medicines. Please check the server connection and try again.';
       }
     });
   }
