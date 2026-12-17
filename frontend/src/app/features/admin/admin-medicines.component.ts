@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CatalogService } from '../../core/api.services';
@@ -54,7 +54,7 @@ const IMAGES = ['tablet-blue', 'tablet-white', 'capsule-teal', 'capsule-red', 's
         <tbody>
           <tr *ngFor="let m of items">
             <td><img class="mq-thumb me-2" [src]="m.imageUrl" alt="" />{{ m.name }}<div class="small text-muted">{{ m.dosage }}</div></td>
-            <td>{{ m.categoryName }}</td><td>{{ m.price | currency }}</td>
+            <td>{{ m.categoryName }}</td><td>{{ m.price | currency:'INR':'symbol':'1.2-2' }}</td>
             <td [class.text-danger]="m.isLowStock">{{ m.stockQuantity }}</td>
             <td [class.text-danger]="m.isExpired">{{ m.expiryDate | date:'mediumDate' }}</td>
             <td><span *ngIf="m.requiresPrescription" class="badge text-bg-warning me-1">Rx</span><span *ngIf="!m.isActive" class="badge text-bg-secondary me-1">Hidden</span><span *ngIf="m.isExpired" class="badge text-bg-danger">Expired</span></td>

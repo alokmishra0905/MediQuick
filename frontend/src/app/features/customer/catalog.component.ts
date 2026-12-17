@@ -1,4 +1,4 @@
-import { NgFor, NgIf } from '@angular/common';
+﻿import { NgFor, NgIf } from '@angular/common';
 import { Component, Input, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
@@ -27,8 +27,8 @@ import { AlertComponent, LoadingComponent, MedicineCardComponent } from '../../s
             <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
           </select>
         </div>
-        <div class="col-6 col-md-1"><label for="min" class="form-label small mb-1">Min $</label><input id="min" type="number" min="0" class="form-control" formControlName="minPrice" /></div>
-        <div class="col-6 col-md-1"><label for="max" class="form-label small mb-1">Max $</label><input id="max" type="number" min="0" class="form-control" formControlName="maxPrice" /></div>
+        <div class="col-6 col-md-1"><label for="min" class="form-label small mb-1">Min ₹</label><input id="min" type="number" min="0" class="form-control" formControlName="minPrice" /></div>
+        <div class="col-6 col-md-1"><label for="max" class="form-label small mb-1">Max ₹</label><input id="max" type="number" min="0" class="form-control" formControlName="maxPrice" /></div>
         <div class="col-md-2">
           <label for="sort" class="form-label small mb-1">Sort</label>
           <select id="sort" class="form-select" formControlName="sort">

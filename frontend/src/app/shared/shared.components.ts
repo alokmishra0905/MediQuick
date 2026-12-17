@@ -1,4 +1,4 @@
-import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+﻿import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Medicine, SalesPoint } from '../core/models';
@@ -77,7 +77,7 @@ export class StatusBadgeComponent {
           <span *ngIf="medicine.stockQuantity > 0 && medicine.isLowStock" class="badge text-bg-danger">Only {{ medicine.stockQuantity }} left</span>
         </div>
         <div class="mt-auto d-flex justify-content-between align-items-center">
-          <strong class="fs-5 text-primary">{{ medicine.price | currency }}</strong>
+          <strong class="fs-5 text-primary">{{ medicine.price | currency:'INR':'symbol':'1.2-2' }}</strong>
           <button type="button" class="btn btn-sm btn-primary" [disabled]="medicine.stockQuantity === 0" (click)="add.emit(medicine)">Add to cart</button>
         </div>
       </div>
@@ -96,8 +96,8 @@ export class MedicineCardComponent {
   template: `
     <figure class="mb-0">
       <div class="d-flex align-items-end gap-2 mq-chart" role="img" [attr.aria-label]="title">
-        <div *ngFor="let p of points" class="flex-fill text-center" [title]="p.label + ': ' + (p.revenue | currency) + ' (' + p.orders + ' orders)'">
-          <div class="small text-muted">{{ p.revenue | currency:'USD':'symbol':'1.0-0' }}</div>
+        <div *ngFor="let p of points" class="flex-fill text-center" [title]="p.label + ': ' + (p.revenue | currency:'INR':'symbol':'1.2-2') + ' (' + p.orders + ' orders)'">
+          <div class="small text-muted">{{ p.revenue | currency:'INR':'symbol':'1.2-2' }}</div>
           <div class="mq-bar" [style.height.px]="barHeight(p.revenue)"></div>
           <div class="small mt-1">{{ p.label | date:'dd MMM' }}</div>
         </div>

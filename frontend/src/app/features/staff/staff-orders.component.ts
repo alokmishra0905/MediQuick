@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -33,7 +33,7 @@ import { AlertComponent, LoadingComponent, StatusBadgeComponent } from '../../sh
       <div class="d-flex flex-wrap justify-content-between gap-2">
         <div>
           <strong>{{ o.orderNumber }}</strong> <span *ngIf="o.prescriptionId" class="badge text-bg-warning ms-1">Rx #{{ o.prescriptionId }}</span>
-          <div class="small text-muted">{{ o.customerName }} &middot; {{ o.createdAt | date:'short' }} &middot; {{ o.total | currency }} &middot; {{ o.paymentMethod }} ({{ o.paymentStatus }})</div>
+          <div class="small text-muted">{{ o.customerName }} &middot; {{ o.createdAt | date:'short' }} &middot; {{ o.total | currency:'INR':'symbol':'1.2-2' }} &middot; {{ o.paymentMethod }} ({{ o.paymentStatus }})</div>
         </div>
         <div class="d-flex align-items-center gap-2">
           <mq-status-badge [status]="o.status" />
@@ -45,7 +45,7 @@ import { AlertComponent, LoadingComponent, StatusBadgeComponent } from '../../sh
       </div>
       <div *ngIf="expanded[o.id]" class="mt-3 small">
         <div class="mb-1">Ship to: {{ o.shippingAddress }}</div>
-        <ul class="mb-0"><li *ngFor="let i of o.items">{{ i.medicineName }} &times; {{ i.quantity }} - {{ i.lineTotal | currency }}</li></ul>
+        <ul class="mb-0"><li *ngFor="let i of o.items">{{ i.medicineName }} &times; {{ i.quantity }} - {{ i.lineTotal | currency:'INR':'symbol':'1.2-2' }}</li></ul>
       </div>
     </div>`
 })

@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgClass, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgClass, NgFor, NgIf } from '@angular/common';
 import { Component, Input, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService, OrderService } from '../../core/api.services';
@@ -25,7 +25,7 @@ import { AlertComponent, LoadingComponent, StatusBadgeComponent } from '../../sh
         <div *ngIf="o.status === 'Cancelled'" class="alert alert-danger mb-0">This order was cancelled. Reserved stock has been released.</div>
         <ol *ngIf="o.status !== 'Cancelled'" class="d-flex list-unstyled mb-0">
           <li *ngFor="let s of steps; let i = index" class="mq-step" [ngClass]="{ done: i < current, current: i === current }">
-            <div class="dot">{{ i < current ? '✓' : i + 1 }}</div>
+            <div class="dot">{{ i < current ? 'âœ“' : i + 1 }}</div>
             <div class="small">{{ label(s) }}</div>
           </li>
         </ol>
@@ -40,7 +40,7 @@ import { AlertComponent, LoadingComponent, StatusBadgeComponent } from '../../sh
               <tbody>
                 <tr *ngFor="let i of o.items">
                   <td><img class="mq-thumb me-2" [src]="i.imageUrl || 'assets/medicines/tablet-blue.svg'" alt="" />{{ i.medicineName }}</td>
-                  <td>{{ i.unitPrice | currency }}</td><td>{{ i.quantity }}</td><td class="text-end">{{ i.lineTotal | currency }}</td>
+                  <td>{{ i.unitPrice | currency:'INR':'symbol':'1.2-2' }}</td><td>{{ i.quantity }}</td><td class="text-end">{{ i.lineTotal | currency:'INR':'symbol':'1.2-2' }}</td>
                 </tr>
               </tbody>
             </table>
@@ -48,9 +48,9 @@ import { AlertComponent, LoadingComponent, StatusBadgeComponent } from '../../sh
         </div>
         <div class="col-lg-4">
           <div class="card p-3">
-            <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{ o.subTotal | currency }}</span></div>
-            <div class="d-flex justify-content-between text-success" *ngIf="o.discount > 0"><span>Discount</span><span>-{{ o.discount | currency }}</span></div>
-            <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>{{ o.total | currency }}</span></div>
+            <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{ o.subTotal | currency:'INR':'symbol':'1.2-2' }}</span></div>
+            <div class="d-flex justify-content-between text-success" *ngIf="o.discount > 0"><span>Discount</span><span>-{{ o.discount | currency:'INR':'symbol':'1.2-2' }}</span></div>
+            <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>{{ o.total | currency:'INR':'symbol':'1.2-2' }}</span></div>
             <hr />
             <div class="small">Payment: {{ label(o.paymentMethod) }} <mq-status-badge [status]="o.paymentStatus" /></div>
             <div class="small mt-1">Placed: {{ o.createdAt | date:'medium' }}</div>

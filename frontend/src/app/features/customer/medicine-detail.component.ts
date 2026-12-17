@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgIf } from '@angular/common';
 import { Component, Input, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -42,7 +42,7 @@ import { AlertComponent, LoadingComponent } from '../../shared/shared.components
             This medicine needs an approved prescription. Upload one on the <a routerLink="/prescriptions">prescriptions page</a> before checkout.
           </p>
           <div class="d-flex align-items-center gap-3">
-            <span class="fs-3 fw-bold text-primary">{{ m.price | currency }}</span>
+            <span class="fs-3 fw-bold text-primary">{{ m.price | currency:'INR':'symbol':'1.2-2' }}</span>
             <label for="qty" class="visually-hidden">Quantity</label>
             <input id="qty" type="number" min="1" [max]="m.stockQuantity" class="form-control" style="width:90px" [(ngModel)]="quantity" />
             <button class="btn btn-primary" [disabled]="m.stockQuantity === 0 || quantity < 1" (click)="actions.add(m, quantity)">Add to cart</button>

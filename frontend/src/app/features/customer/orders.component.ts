@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService, OrderService } from '../../core/api.services';
@@ -25,7 +25,7 @@ import { AlertComponent, LoadingComponent, StatusBadgeComponent } from '../../sh
           <a [routerLink]="['/orders', o.id]" class="fw-bold text-decoration-none">{{ o.orderNumber }}</a>
           <div class="small text-muted">{{ o.createdAt | date:'medium' }} &middot; {{ o.items.length }} item(s)</div>
         </div>
-        <div class="text-end"><mq-status-badge [status]="o.status" /><div class="fw-bold mt-1">{{ o.total | currency }}</div></div>
+        <div class="text-end"><mq-status-badge [status]="o.status" /><div class="fw-bold mt-1">{{ o.total | currency:'INR':'symbol':'1.2-2' }}</div></div>
       </div>
       <div class="mt-2 d-flex flex-wrap gap-2">
         <a class="btn btn-sm btn-primary" [routerLink]="['/orders', o.id]">Track order</a>

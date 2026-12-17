@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AdminService } from '../../core/api.services';
@@ -22,7 +22,7 @@ import { AlertComponent, BarChartComponent, LoadingComponent, StatusBadgeCompone
         <div class="col-6 col-lg-3"><div class="card p-3 mq-stat"><div class="small text-muted">Pending orders</div><div class="value">{{ d.pendingOrders }}</div></div></div>
         <div class="col-6 col-lg-3"><div class="card p-3 mq-stat"><div class="small text-muted">Low-stock medicines</div><div class="value text-danger">{{ d.lowStockCount }}</div></div></div>
         <div class="col-6 col-lg-3"><div class="card p-3 mq-stat"><div class="small text-muted">Expiring within 90 days</div><div class="value">{{ d.expiringSoonCount }}</div></div></div>
-        <div class="col-12 col-lg-6"><div class="card p-3 mq-stat"><div class="small text-muted">Total sales (excluding cancelled)</div><div class="value">{{ d.totalSales | currency }}</div></div></div>
+        <div class="col-12 col-lg-6"><div class="card p-3 mq-stat"><div class="small text-muted">Total sales (excluding cancelled)</div><div class="value">{{ d.totalSales | currency:'INR':'symbol':'1.2-2' }}</div></div></div>
       </div>
       <div class="row g-3">
         <div class="col-lg-7"><div class="card p-3"><h2 class="h5">Sales - last 7 days</h2><mq-bar-chart [points]="d.salesLast7Days" title="Sales in the last 7 days" /></div></div>
@@ -45,7 +45,7 @@ import { AlertComponent, BarChartComponent, LoadingComponent, StatusBadgeCompone
               <caption class="visually-hidden">Most recent orders</caption>
               <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th class="text-end">Total</th></tr></thead>
               <tbody>
-                <tr *ngFor="let o of d.recentOrders"><td>{{ o.orderNumber }}</td><td>{{ o.customerName }}</td><td>{{ o.createdAt | date:'short' }}</td><td><mq-status-badge [status]="o.status" /></td><td class="text-end">{{ o.total | currency }}</td></tr>
+                <tr *ngFor="let o of d.recentOrders"><td>{{ o.orderNumber }}</td><td>{{ o.customerName }}</td><td>{{ o.createdAt | date:'short' }}</td><td><mq-status-badge [status]="o.status" /></td><td class="text-end">{{ o.total | currency:'INR':'symbol':'1.2-2' }}</td></tr>
               </tbody>
             </table>
           </div>

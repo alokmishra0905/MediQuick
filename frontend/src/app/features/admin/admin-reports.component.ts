@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, DatePipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AdminService } from '../../core/api.services';
@@ -25,15 +25,15 @@ const iso = (d: Date) => d.toISOString().substring(0, 10);
     <mq-alert [message]="error" (retry)="load()" />
     <ng-container *ngIf="!loading && points.length">
       <div class="row g-3 mb-3">
-        <div class="col-md-4"><div class="card p-3 mq-stat"><div class="small text-muted">Revenue</div><div class="value">{{ totalRevenue | currency }}</div></div></div>
+        <div class="col-md-4"><div class="card p-3 mq-stat"><div class="small text-muted">Revenue</div><div class="value">{{ totalRevenue | currency:'INR':'symbol':'1.2-2' }}</div></div></div>
         <div class="col-md-4"><div class="card p-3 mq-stat"><div class="small text-muted">Orders</div><div class="value">{{ totalOrders }}</div></div></div>
-        <div class="col-md-4"><div class="card p-3 mq-stat"><div class="small text-muted">Average order value</div><div class="value">{{ (totalOrders ? totalRevenue / totalOrders : 0) | currency }}</div></div></div>
+        <div class="col-md-4"><div class="card p-3 mq-stat"><div class="small text-muted">Average order value</div><div class="value">{{ (totalOrders ? totalRevenue / totalOrders : 0) | currency:'INR':'symbol':'1.2-2' }}</div></div></div>
       </div>
       <div class="card p-3 mb-3" *ngIf="points.length <= 14"><mq-bar-chart [points]="points" title="Revenue per day" /></div>
       <div class="card p-3 table-responsive">
         <table class="table mb-0"><caption class="visually-hidden">Sales per day</caption>
           <thead><tr><th>Date</th><th>Orders</th><th class="text-end">Revenue</th></tr></thead>
-          <tbody><tr *ngFor="let p of points"><td>{{ p.label | date:'mediumDate' }}</td><td>{{ p.orders }}</td><td class="text-end">{{ p.revenue | currency }}</td></tr></tbody>
+          <tbody><tr *ngFor="let p of points"><td>{{ p.label | date:'mediumDate' }}</td><td>{{ p.orders }}</td><td class="text-end">{{ p.revenue | currency:'INR':'symbol':'1.2-2' }}</td></tr></tbody>
         </table>
       </div>
     </ng-container>`

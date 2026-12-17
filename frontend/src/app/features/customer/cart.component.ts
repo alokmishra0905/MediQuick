@@ -1,4 +1,4 @@
-import { CurrencyPipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../core/api.services';
@@ -38,7 +38,7 @@ import { AlertComponent, LoadingComponent } from '../../shared/shared.components
                       </div>
                     </div>
                   </td>
-                  <td>{{ i.unitPrice | currency }}</td>
+                  <td>{{ i.unitPrice | currency:'INR':'symbol':'1.2-2' }}</td>
                   <td>
                     <div class="input-group input-group-sm">
                       <button class="btn btn-outline-secondary" [attr.aria-label]="'Decrease ' + i.name" [disabled]="i.quantity <= 1 || busy" (click)="change(i.medicineId, i.quantity - 1)">-</button>
@@ -46,7 +46,7 @@ import { AlertComponent, LoadingComponent } from '../../shared/shared.components
                       <button class="btn btn-outline-secondary" [attr.aria-label]="'Increase ' + i.name" [disabled]="i.quantity >= i.stockQuantity || i.quantity >= 50 || busy" (click)="change(i.medicineId, i.quantity + 1)">+</button>
                     </div>
                   </td>
-                  <td class="fw-semibold">{{ i.lineTotal | currency }}</td>
+                  <td class="fw-semibold">{{ i.lineTotal | currency:'INR':'symbol':'1.2-2' }}</td>
                   <td><button class="btn btn-sm btn-outline-danger" [disabled]="busy" (click)="remove(i.medicineId)">Remove</button></td>
                 </tr>
               </tbody>
@@ -57,7 +57,7 @@ import { AlertComponent, LoadingComponent } from '../../shared/shared.components
           <div class="card p-3">
             <h2 class="h5">Order summary</h2>
             <div class="d-flex justify-content-between"><span>Items</span><span>{{ cart.itemCount }}</span></div>
-            <div class="d-flex justify-content-between fw-bold fs-5 my-2"><span>Subtotal</span><span>{{ cart.subTotal | currency }}</span></div>
+            <div class="d-flex justify-content-between fw-bold fs-5 my-2"><span>Subtotal</span><span>{{ cart.subTotal | currency:'INR':'symbol':'1.2-2' }}</span></div>
             <p *ngIf="cart.requiresPrescription" class="alert alert-warning small">Your cart has prescription medicines. You will need an approved prescription at checkout.</p>
             <a routerLink="/checkout" class="btn btn-primary w-100" [class.disabled]="hasStockProblem">Proceed to checkout</a>
             <p *ngIf="hasStockProblem" class="small text-danger mt-2 mb-0">Reduce the quantity of items that exceed the stock.</p>

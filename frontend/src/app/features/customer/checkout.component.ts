@@ -1,4 +1,4 @@
-import { CurrencyPipe, NgFor, NgIf } from '@angular/common';
+﻿import { CurrencyPipe, NgFor, NgIf } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -68,7 +68,7 @@ import { AlertComponent, LoadingComponent } from '../../shared/shared.components
             <input class="form-control" placeholder="Coupon code (try WELCOME10)" formControlName="couponCode" aria-label="Coupon code" />
             <button class="btn btn-outline-primary" type="button" (click)="applyCoupon()" [disabled]="!form.controls.couponCode.value">Apply</button>
           </div>
-          <div *ngIf="coupon" class="small text-success">{{ coupon.message }} (-{{ coupon.discountAmount | currency }})</div>
+          <div *ngIf="coupon" class="small text-success">{{ coupon.message }} (-{{ coupon.discountAmount | currency:'INR':'symbol':'1.2-2' }})</div>
           <div *ngIf="couponError" class="small text-danger">{{ couponError }}</div>
           <div class="form-check mt-2" *ngIf="(user?.loyaltyPoints ?? 0) > 0">
             <input class="form-check-input" type="checkbox" id="points" formControlName="useLoyaltyPoints" />
@@ -81,12 +81,12 @@ import { AlertComponent, LoadingComponent } from '../../shared/shared.components
         <aside class="card p-3">
           <h2 class="h5">Summary</h2>
           <ul class="list-unstyled small">
-            <li *ngFor="let i of cart.items" class="d-flex justify-content-between"><span>{{ i.name }} &times; {{ i.quantity }}</span><span>{{ i.lineTotal | currency }}</span></li>
+            <li *ngFor="let i of cart.items" class="d-flex justify-content-between"><span>{{ i.name }} &times; {{ i.quantity }}</span><span>{{ i.lineTotal | currency:'INR':'symbol':'1.2-2' }}</span></li>
           </ul>
           <hr />
-          <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{ cart.subTotal | currency }}</span></div>
-          <div class="d-flex justify-content-between text-success" *ngIf="estimatedDiscount > 0"><span>Estimated discount</span><span>-{{ estimatedDiscount | currency }}</span></div>
-          <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Estimated total</span><span>{{ cart.subTotal - estimatedDiscount | currency }}</span></div>
+          <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{ cart.subTotal | currency:'INR':'symbol':'1.2-2' }}</span></div>
+          <div class="d-flex justify-content-between text-success" *ngIf="estimatedDiscount > 0"><span>Estimated discount</span><span>-{{ estimatedDiscount | currency:'INR':'symbol':'1.2-2' }}</span></div>
+          <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Estimated total</span><span>{{ cart.subTotal - estimatedDiscount | currency:'INR':'symbol':'1.2-2' }}</span></div>
           <mq-alert [message]="error" />
           <button class="btn btn-primary w-100 mt-3" type="submit" [disabled]="placing || (cart.requiresPrescription && !form.controls.prescriptionId.value)">
             <span *ngIf="placing" class="spinner-border spinner-border-sm me-2"></span>Place order
